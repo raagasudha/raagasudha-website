@@ -28,7 +28,7 @@
 <meta name="theme-color" content="#081A1A">
 <link rel="icon" type="image/png" href="https://raagasudha.academy/logo.PNG">
 <link rel="apple-touch-icon" href="https://raagasudha.academy/logo.PNG">
-<link rel="preload" as="image" href="logo.PNG">
+<link rel="preload" as="image" href="logo.webp">
 <!-- Social previews: WhatsApp, Facebook, Instagram, LinkedIn, X -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Raaga Sudha Fine Arts Academy">
@@ -622,7 +622,7 @@
 <header>
   <div class="nav">
     <a href="#top" class="brand">
-      <img src="logo.PNG" alt="Raaga Sudha Fine Arts Academy logo" width="360" height="346" decoding="async">
+      <img src="logo.webp" alt="Raaga Sudha Fine Arts Academy logo" width="360" height="346" decoding="async">
       <span class="brand-text">Raaga Sudha<span>Fine Arts Academy</span></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -643,7 +643,7 @@
     <div class="wrap">
       <div class="logo-halo">
         <div class="halo-ring"></div>
-        <img src="logo.PNG" alt="Raaga Sudha Fine Arts Academy logo" width="360" height="346" decoding="async">
+        <img src="logo.webp" alt="Raaga Sudha Fine Arts Academy logo" width="360" height="346" decoding="async">
       </div>
       <div class="hero-eyebrow"><span class="dot"></span><h1 class="kicker">Raaga Sudha · Indian Music School in Singapore</h1></div>
       <p id="timeRaga"></p>
@@ -998,7 +998,7 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="logo.PNG" alt="Raaga Sudha Fine Arts Academy logo" width="360" height="346" decoding="async">
+        <img src="logo.webp" alt="Raaga Sudha Fine Arts Academy logo" width="360" height="346" decoding="async">
         <span style="font-family:var(--display); font-weight:600;">Raaga Sudha Fine Arts Academy <em style="display:block; font-weight:400; font-size:.85rem; color:var(--gold-soft);">The universe speaks in music that is timeless. Taste its nectar.<span class="tm">™</span><br>Raaga Sudha (राग सुधा) &mdash; the nectar of raaga.</em></span>
       </div>
       <div class="social-row">
@@ -1026,9 +1026,32 @@
   </div>
 </footer>
 
-<script src="three.min.js"></script>
-<script src="photos.js"></script>
-<script src="instruments3d.js"></script>
+<script>
+// Load the 3D instrument (about 780 KB of script) only when its section is near the screen,
+// so the page, menu and Enter button work at once.
+(function(){
+  var done = false;
+  function load(){
+    if(done) return; done = true;
+    var files = ['three.min.js','photos.js','instruments3d.js'];
+    (function next(i){
+      if(i >= files.length) return;
+      var s = document.createElement('script');
+      s.src = files[i];
+      s.onload = function(){ next(i + 1); };
+      s.onerror = function(){ document.getElementById('stage').classList.add('no-gl'); };
+      document.body.appendChild(s);
+    })(0);
+  }
+  var sec = document.getElementById('instruments');
+  if(sec && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(en){
+      if(en[0].isIntersecting){ io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(sec);
+  } else { window.addEventListener('load', load); }
+})();
+</script>
 <script>
 document.getElementById('menuToggle').addEventListener('click', function(){
   var nav = document.getElementById('navLinks');

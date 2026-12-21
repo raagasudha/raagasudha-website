@@ -977,4 +977,7 @@ function bootInst(PHT) {
     setView: function (yaw, pitch) { view.intro = 1; view.yaw = yaw; view.pitch = pitch || 0; view.idleAt = performance.now() + 1e9; },
     finish: function () { return finishName; }
   };
+  // 3D now loads late: match the instrument tab the visitor already picked
+  var sel = document.querySelector('.itab[aria-selected="true"]');
+  if (sel && sel.dataset.inst && sel.dataset.inst !== curName) setInstrument(sel.dataset.inst);
 }
