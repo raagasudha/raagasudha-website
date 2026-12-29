@@ -299,6 +299,8 @@
   .path li::before{content:counter(p); font-family:var(--display); font-size:1.5rem; color:var(--gold);}
   .path b{display:block; font-family:var(--display); font-weight:600; font-size:1.15rem; margin:2px 0 6px;}
   .path span{color:var(--ivory-dim); font-size:0.95rem;}
+  .path-full{grid-template-columns:1fr 1fr; gap:34px 44px;} .path-full b{font-size:1.35rem;} .path-full span{display:block; font-size:1rem; line-height:1.6;}
+  .path-full .why{margin-top:12px; padding-left:14px; border-left:2px solid var(--glass-line); color:var(--ivory);} .path-full .why em{display:block; font-style:normal; font-weight:600; font-size:0.85rem; color:var(--gold-soft);}
   .path-fee{margin:26px 0 22px; max-width:62ch;}
   .who{border:0; padding:0; margin:0;} .who legend{font-size:0.76rem; font-weight:700; color:var(--ivory-dim); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px; padding:0;}
   .who div{display:flex; gap:8px; flex-wrap:wrap;} .who label{position:relative; margin:0; text-transform:none; letter-spacing:0;}
@@ -311,6 +313,7 @@
   .success-card .path-fee{margin:14px 0 0; text-align:left; font-size:0.92rem;}
   .success-acts{display:flex; flex-direction:column; gap:10px; margin-top:18px;}
   @media(max-width:900px){.path{grid-template-columns:1fr 1fr;} .book-m{display:inline-block; margin-left:auto; margin-right:14px; padding:9px 18px; font-size:0.86rem;}}
+  @media(max-width:700px){.path-full{grid-template-columns:1fr; gap:28px;}}
   @media(max-width:480px){.path{grid-template-columns:1fr;}}
   .gate-eq{display:flex; gap:5px; align-items:flex-end; height:22px; margin-top:22px;}
   .gate-eq span{width:4px; background:var(--gold); border-radius:2px; height:6px; opacity:0.7;}
@@ -644,10 +647,10 @@
     <p id="successBody">We've received your enquiry and will be in touch soon.</p>
     <div id="nextSteps">
       <ol class="path">
-          <li><b>Register</b><span>Tell us about the student. About 5 minutes.</span></li>
-          <li><b>Student assessment</b><span>One session with a teacher, in person or online.</span></li>
-          <li><b>Your syllabus</b><span>The teacher prepares it around the student.</span></li>
-          <li><b>Your class</b><span>Mostly individual. A group if a batch with a similar syllabus exists.</span></li>
+          <li><b>Registration</b><span>Share the student’s background, level and goals, so we know what success means to them. About 5 minutes.</span></li>
+          <li><b>Student assessment</b><span>A teacher gauges existing skills and finds the teaching method that suits the student best.</span></li>
+          <li><b>Bespoke syllabus</b><span>Once admitted, the student gets a detailed, AI-powered syllabus of their own.</span></li>
+          <li><b>First class</b><span>Mostly individual. A group only if a batch with a similar syllabus exists.</span></li>
         </ol>
         <p class="path-fee">One registration fee, paid once, covers steps 1 and 2. Course fees apply only once you join classes.</p>
       <div class="success-acts">
@@ -747,14 +750,15 @@
   <section id="how">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">How to start</p>
-        <h2>Four steps to your first class</h2>
+        <p class="kicker">How it works</p>
+        <h2>A musical journey designed around one student</h2>
+        <p>No two students begin in the same place or want the same thing from music. So we take the time to understand the student first, and teach second.</p>
       </div>
-      <ol class="path">
-          <li><b>Register</b><span>Tell us about the student. About 5 minutes.</span></li>
-          <li><b>Student assessment</b><span>One session with a teacher, in person or online.</span></li>
-          <li><b>Your syllabus</b><span>The teacher prepares it around the student.</span></li>
-          <li><b>Your class</b><span>Mostly individual. A group if a batch with a similar syllabus exists.</span></li>
+      <ol class="path path-full">
+          <li><b>Registration</b><span>You share the student’s musical background, current level of expertise and reason for learning.</span><span class="why"><em>Why it matters</em>It tells us where the student stands today and what success means to them, whether that is a stage performance, an exam or the joy of singing well. Every later decision is measured against that goal.</span></li>
+          <li><b>Student assessment</b><span>A session with a teacher, in person or online. The teacher gets to know the student’s background and gauges their existing skills.</span><span class="why"><em>Why it matters</em>Every student learns differently. This is where the teacher finds the teaching method that works best for the student, including students with special needs, so that classes begin at the right level and in the right way.</span></li>
+          <li><b>Bespoke syllabus</b><span>Once the teacher admits the student, we prepare a detailed and comprehensive syllabus for that student alone. Every syllabus is AI-powered and built on the teacher’s assessment.</span><span class="why"><em>Why it matters</em>It turns the student’s goal into a clear path: what to learn, in what order and how to practise. Student and family can see where the learning is heading.</span></li>
+          <li><b>First class</b><span>Classes are mostly individual. A group is offered only when a batch with a similar syllabus already exists.</span><span class="why"><em>Why it matters</em>The student follows their own syllabus from the very first class, at a pace that suits them.</span></li>
         </ol>
         <p class="path-fee">One registration fee, paid once, covers steps 1 and 2. Course fees apply only once you join classes.</p>
       <a href="#enquire" class="btn btn-solid">Send an enquiry</a>
