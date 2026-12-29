@@ -313,6 +313,8 @@
   .success-card .path-fee{margin:14px 0 0; text-align:left; font-size:0.92rem;}
   .success-acts{display:flex; flex-direction:column; gap:10px; margin-top:18px;}
   @media(max-width:900px){.path{grid-template-columns:1fr 1fr;} .book-m{display:inline-block; margin-left:auto; margin-right:14px; padding:9px 18px; font-size:0.86rem;}}
+  /* The steps scroll on a phone, so the main button stays in view. */
+  @media(max-width:700px){.success-card .success-acts{display:contents;} .success-card .success-acts a{display:block; margin-top:12px; text-align:center;} #toRegister{position:sticky; bottom:-30px; z-index:2; box-shadow:0 0 0 6px #0c1f1e;}}
   @media(max-width:700px){.path-full{grid-template-columns:1fr; gap:28px;}}
   @media(max-width:480px){.path{grid-template-columns:1fr;}}
   .gate-eq{display:flex; gap:5px; align-items:flex-end; height:22px; margin-top:22px;}
@@ -647,10 +649,10 @@
     <p id="successBody">We've received your enquiry and will be in touch soon.</p>
     <div id="nextSteps">
       <ol class="path">
-          <li><b>Registration</b><span>Share the student’s background, level and goals, so we know what success means to them. About 5 minutes.</span></li>
-          <li><b>Student assessment</b><span>A teacher gauges existing skills and finds the teaching method that suits the student best.</span></li>
-          <li><b>Bespoke syllabus</b><span>Once admitted, the student gets a detailed, AI-powered syllabus of their own.</span></li>
-          <li><b>First class</b><span>Mostly individual. A group only if a batch with a similar syllabus exists.</span></li>
+          <li><b>Registration</b><span>Your background, level and goals come first, because every later step depends on them. About 5 minutes.</span></li>
+          <li><b>Student assessment</b><span>A two-way assessment. The teacher gauges skills and finds the right teaching method, and both student and teacher make sure they are comfortable learning together.</span></li>
+          <li><b>Bespoke syllabus</b><span>Written only after the teacher has met and admitted the student, so that it fits their level, goals and way of learning.</span></li>
+          <li><b>First class</b><span>With the syllabus ready, learning starts at the right level from day one. Mostly individual. A group only if a batch with a similar syllabus exists.</span></li>
         </ol>
         <p class="path-fee">One registration fee, paid once, covers steps 1 and 2. Course fees apply only once you join classes.</p>
       <div class="success-acts">
@@ -752,13 +754,13 @@
       <div class="section-head">
         <p class="kicker">How it works</p>
         <h2>A musical journey designed around one student</h2>
-        <p>No two students begin in the same place or want the same thing from music. So we take the time to understand the student first, and teach second.</p>
+        <p>No two students begin in the same place or want the same thing from music. Each step below prepares the next, so that teaching starts only when we understand the student.</p>
       </div>
       <ol class="path path-full">
-          <li><b>Registration</b><span>You share the student’s musical background, current level of expertise and reason for learning.</span><span class="why"><em>Why it matters</em>It tells us where the student stands today and what success means to them, whether that is a stage performance, an exam or the joy of singing well. Every later decision is measured against that goal.</span></li>
-          <li><b>Student assessment</b><span>A session with a teacher, in person or online. The teacher gets to know the student’s background and gauges their existing skills.</span><span class="why"><em>Why it matters</em>Every student learns differently. This is where the teacher finds the teaching method that works best for the student, including students with special needs, so that classes begin at the right level and in the right way.</span></li>
-          <li><b>Bespoke syllabus</b><span>Once the teacher admits the student, we prepare a detailed and comprehensive syllabus for that student alone. Every syllabus is AI-powered and built on the teacher’s assessment.</span><span class="why"><em>Why it matters</em>It turns the student’s goal into a clear path: what to learn, in what order and how to practise. Student and family can see where the learning is heading.</span></li>
-          <li><b>First class</b><span>Classes are mostly individual. A group is offered only when a batch with a similar syllabus already exists.</span><span class="why"><em>Why it matters</em>The student follows their own syllabus from the very first class, at a pace that suits them.</span></li>
+          <li><b>Registration</b><span>You share the student’s musical background, current level of expertise and reason for learning.</span><span class="why"><em>Why it matters</em>It comes first because everything else depends on it. It tells us where the student stands today and what success means to them, whether that is a stage performance, an exam or the joy of singing well.</span></li>
+          <li><b>Student assessment</b><span>A session with a teacher, in person or online. The teacher gets to know the student, gauges existing skills and finds the teaching method that works best, including for students with special needs.</span><span class="why"><em>Why it matters</em>It is a two-way assessment. The student sees how it feels to learn with the teacher. The teacher makes sure they are comfortable teaching the student and being part of their learning journey. Good progress depends on both.</span></li>
+          <li><b>Bespoke syllabus</b><span>Once the teacher admits the student, we prepare a detailed and comprehensive syllabus for that student alone. Our in-house planning method uses the registration and the assessment to set the best syllabus and learning path.</span><span class="why"><em>Why it matters</em>It can only be written well after the teacher has met the student. It turns the goal into a clear path: what to learn, in what order and how to practise.</span></li>
+          <li><b>First class</b><span>Classes are mostly individual. A group is offered only when a batch with a similar syllabus already exists.</span><span class="why"><em>Why it matters</em>It comes last so that no class is spent guessing. The student follows their own syllabus from the very first class, at a pace that suits them.</span></li>
         </ol>
         <p class="path-fee">One registration fee, paid once, covers steps 1 and 2. Course fees apply only once you join classes.</p>
       <a href="#enquire" class="btn btn-solid">Send an enquiry</a>
